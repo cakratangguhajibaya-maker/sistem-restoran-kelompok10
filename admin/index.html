@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir &amp; Admin — Restoran Kelompok 10</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <img src="../images/logo-mark.png" alt="Logo Restoran Kelompok 10" class="sidebar__logo">
+      <div class="sidebar__brand-text">
+        <strong>Kasir Panel</strong>
+        <span>Restoran Kelompok 10</span>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav" aria-label="Navigasi panel">
+      <button class="nav-item is-active" type="button" data-view="ringkasan">
+        <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Ringkasan</span>
+      </button>
+      <button class="nav-item" type="button" data-view="kasir">
+        <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>
+        <span>Kasir</span>
+        <span class="nav-item__badge" id="badge-aktif" hidden>0</span>
+      </button>
+      <button class="nav-item" type="button" data-view="menu">
+        <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v7a3 3 0 0 0 6 0V3"/><path d="M8 10v11"/><path d="M17 3c-1.5 2-2 3.5-2 6 0 2 1 3 2 3s2-1 2-3c0-2.5-.5-4-2-6z"/><path d="M17 12v9"/></svg>
+        <span>Menu &amp; Stok</span>
+      </button>
+      <button class="nav-item" type="button" data-view="meja">
+        <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18"/><path d="M6 9v11M18 9v11"/><path d="M4 5h16"/></svg>
+        <span>Meja</span>
+      </button>
+      <button class="nav-item" type="button" data-view="laporan">
+        <svg class="nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Laporan</span>
+      </button>
+    </nav>
+
+    <div class="sidebar__foot">
+      <a class="sidebar__link" href="../index.html" target="_blank" rel="noopener">Buka sisi pelanggan ↗</a>
+      <span class="sidebar__conn" id="conn-status">Menghubungkan…</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <button class="topbar__menu" type="button" id="sidebar-toggle" aria-label="Buka navigasi">☰</button>
+      <div>
+        <h1 class="topbar__title" id="view-title">Ringkasan</h1>
+        <p class="topbar__sub" id="view-sub">Kondisi restoran hari ini.</p>
+      </div>
+      <div class="topbar__right">
+        <span class="clock" id="clock">--:--</span>
+        <button class="btn btn--ghost btn--small" type="button" id="refresh-btn">Muat ulang</button>
+      </div>
+    </header>
+
+    <div class="main__body">
+
+      <!-- RINGKASAN -->
+      <section class="view" id="view-ringkasan">
+        <div class="stats" id="stat-cards"></div>
+
+        <div class="panels">
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Pesanan aktif</h2>
+              <span class="panel__hint">Belum selesai atau belum lunas</span>
+            </div>
+            <div class="panel__body" id="ringkasan-pesanan"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Pendapatan per metode</h2>
+              <span class="panel__hint">Transaksi lunas</span>
+            </div>
+            <div class="panel__body" id="ringkasan-metode"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KASIR -->
+      <section class="view" id="view-kasir" hidden>
+        <div class="kasir">
+          <div class="kasir__list">
+            <div class="panel">
+              <div class="panel__head">
+                <h2 class="panel__title">Antrean pesanan</h2>
+                <div class="seg" id="kasir-filter">
+                  <button class="seg__btn is-active" type="button" data-filter="aktif">Aktif</button>
+                  <button class="seg__btn" type="button" data-filter="semua">Semua</button>
+                </div>
+              </div>
+              <div class="panel__body panel__body--flush" id="kasir-list"></div>
+            </div>
+          </div>
+          <div class="kasir__detail">
+            <div class="panel">
+              <div class="panel__head">
+                <h2 class="panel__title">Detail pesanan</h2>
+                <span class="panel__hint" id="detail-id">-</span>
+              </div>
+              <div class="panel__body" id="kasir-detail">
+                <p class="empty">Pilih pesanan di sebelah kiri.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section class="view" id="view-menu" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Menu &amp; stok</h2>
+            <span class="panel__hint">Ubah harga, stok, atau status</span>
+          </div>
+          <div class="panel__body panel__body--flush">
+            <div class="table-wrap">
+              <table class="table" id="menu-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Menu</th>
+                    <th>Kategori</th>
+                    <th class="num">Harga</th>
+                    <th class="num">Stok</th>
+                    <th>Status</th>
+                    <th class="num">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="menu-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEJA -->
+      <section class="view" id="view-meja" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Status meja</h2>
+            <span class="panel__hint">Ketuk meja untuk mengubah status</span>
+          </div>
+          <div class="panel__body">
+            <div class="meja-grid" id="meja-grid"></div>
+            <div class="legend">
+              <span class="legend__item"><i class="dot dot--free"></i>Tersedia</span>
+              <span class="legend__item"><i class="dot dot--used"></i>Terisi</span>
+              <span class="legend__item"><i class="dot dot--book"></i>Reservasi</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section class="view" id="view-laporan" hidden>
+        <div class="panels panels--stack">
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Pendapatan harian</h2>
+              <span class="panel__hint">Status Lunas</span>
+            </div>
+            <div class="panel__body panel__body--flush">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr><th>Tanggal</th><th class="num">Transaksi</th><th class="num">Pendapatan</th></tr>
+                  </thead>
+                  <tbody id="laporan-harian"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head">
+              <h2 class="panel__title">Menu terfavorit</h2>
+              <span class="panel__hint">Tanpa pesanan Batal</span>
+            </div>
+            <div class="panel__body panel__body--flush">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr><th>Menu</th><th>Kategori</th><th class="num">Terjual</th><th class="num">Penjualan</th></tr>
+                  </thead>
+                  <tbody id="laporan-menu"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

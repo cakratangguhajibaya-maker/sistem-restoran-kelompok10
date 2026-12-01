@@ -1,0 +1,9 @@
+node_modules/
+.env
+server.log
+server.err.log
+
+# berkas pribadi / bukan aset proyek
+images/910 Sebaran Peubah Acak Ganda.pdf
+*.docx
+*.backup.docx

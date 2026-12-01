@@ -1,0 +1,16 @@
+# Normalisasi akhir baris: simpan LF di repo, aman untuk Windows
+* text=auto eol=lf
+
+*.sql   text eol=lf
+*.js    text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.bat   text eol=crlf
+
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.avif  binary
+*.pdf   binary

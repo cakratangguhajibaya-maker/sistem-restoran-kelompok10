@@ -1,0 +1,20 @@
+{
+  "name": "web-makanan",
+  "version": "1.0.0",
+  "description": "Sistem Pemesanan Restoran",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:init": "psql -U postgres -d sistem_restoran -f db/01_ddl_schema.sql && psql -U postgres -d sistem_restoran -f db/02_dml_insert.sql && psql -U postgres -d sistem_restoran -f db/04_extension_stok.sql",
+    "db:reset": "psql -U postgres -d sistem_restoran -f db/05_reset_data.sql"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

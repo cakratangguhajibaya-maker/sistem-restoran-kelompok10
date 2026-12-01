@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NamaResto — Pesan Makanan & Minuman</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <img src="images/logo-mark.png" alt="Logo Restoran Kelompok 10" class="logo__img">
+        <span class="logo__text">NamaResto</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#" class="nav__link is-active">Beranda</a>
+        <a href="#pilih-meja-section" class="nav__link">Meja</a>
+        <a href="#menu" class="nav__link">Menu</a>
+        <a href="#cara-pesan" class="nav__link">Cara Pesan</a>
+        <a href="#kontak" class="nav__link">Kontak</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--ghost" href="admin/index.html" target="_blank" rel="noopener">Masuk Kasir</a>
+        <button class="btn btn--primary cart-open" type="button" data-cart-open>
+          Pesanan <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="mobile-nav" hidden>
+      <a href="#" class="nav__link is-active">Beranda</a>
+      <a href="#pilih-meja-section" class="nav__link">Meja</a>
+      <a href="#menu" class="nav__link">Menu</a>
+      <a href="#cara-pesan" class="nav__link">Cara Pesan</a>
+      <a href="#kontak" class="nav__link">Kontak</a>
+      <div class="nav-mobile__actions">
+        <a class="btn btn--outline" href="admin/index.html" target="_blank" rel="noopener">Masuk Kasir</a>
+        <button class="btn btn--primary cart-open" type="button" data-cart-open>
+          Pesanan <span class="cart-count" data-cart-count>0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="hero__eyebrow">Sistem Pemesanan Restoran</span>
+        <h1 class="hero__title">Pesan makanan favoritmu, langsung dari meja.</h1>
+        <p class="hero__text">
+          Pilih menu, atur jumlahnya, lalu kirim pesanan ke dapur. Status pesanan
+          dan pembayaran tercatat rapi.
+        </p>
+        <div class="hero__actions">
+          <a href="#menu" class="btn btn--primary">Lihat Menu</a>
+          <a href="#cara-pesan" class="btn btn--outline">Cara Pesan</a>
+        </div>
+        <ul class="hero__stats">
+          <li><strong id="stat-menu">0</strong><span>Menu tersedia</span></li>
+          <li><strong id="stat-meja">8</strong><span>Meja kosong</span></li>
+          <li><strong>4.8</strong><span>Rating tamu</span></li>
+        </ul>
+      </div>
+      <div class="hero__image">
+        <img src="images/logo-hero.png" alt="Logo Restoran Kelompok 10 Basdat" class="hero__logo">
+      </div>
+    </div>
+  </section>
+
+  <!-- PILIH MEJA -->
+  <section class="section section--tight" id="pilih-meja-section">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Pilih Meja</h2>
+        <p class="section__subtitle">Ketuk nomor meja tempat kamu duduk.</p>
+      </div>
+
+      <div class="meja-grid" id="meja-grid" role="radiogroup" aria-label="Pilih meja"></div>
+      <p class="meja-info" id="meja-info">Belum ada meja dipilih.</p>
+    </div>
+  </section>
+
+  <!-- STATUS PESANAN -->
+  <section class="section section--tight" id="status-section" hidden>
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Status Pesanan</h2>
+        <p class="section__subtitle">Pantau pesananmu sampai siap disajikan.</p>
+      </div>
+
+      <div class="status-card" id="status-card">
+        <div class="status-card__head">
+          <div>
+            <p class="status-card__label">Nomor Pesanan</p>
+            <p class="status-card__order" id="status-order">#-</p>
+          </div>
+          <div>
+            <p class="status-card__label">Meja</p>
+            <p class="status-card__order" id="status-meja">-</p>
+          </div>
+          <div>
+            <p class="status-card__label">Total</p>
+            <p class="status-card__order" id="status-total">Rp 0</p>
+          </div>
+        </div>
+
+        <ol class="progress" id="status-steps">
+          <li class="progress__item" data-step="Dipesan">
+            <span class="progress__dot"></span>
+            <span class="progress__label">Pesanan diterima</span>
+          </li>
+          <li class="progress__item" data-step="Diproses">
+            <span class="progress__dot"></span>
+            <span class="progress__label">Sedang dimasak</span>
+          </li>
+          <li class="progress__item" data-step="Selesai">
+            <span class="progress__dot"></span>
+            <span class="progress__label">Siap disajikan</span>
+          </li>
+        </ol>
+
+        <p class="status-card__note" id="status-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Menu Kami</h2>
+        <p class="section__subtitle">Pilih makanan atau minuman yang tersedia hari ini.</p>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filter kategori menu">
+        <button class="filter is-active" type="button" role="tab" data-filter="semua">Semua</button>
+        <button class="filter" type="button" role="tab" data-filter="makanan">Makanan</button>
+        <button class="filter" type="button" role="tab" data-filter="minuman">Minuman</button>
+      </div>
+
+      <div class="grid" id="menu-grid"></div>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section class="section section--alt" id="cara-pesan">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Cara Pesan</h2>
+        <p class="section__subtitle">Tiga langkah, pesananmu masuk ke dapur.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step__num">1</span>
+          <h3 class="step__title">Pilih Meja</h3>
+          <p class="step__text">Duduk di meja yang tersedia, catat nomor mejanya.</p>
+        </div>
+        <div class="step">
+          <span class="step__num">2</span>
+          <h3 class="step__title">Pilih Menu</h3>
+          <p class="step__text">Tambahkan makanan dan minuman ke daftar pesanan.</p>
+        </div>
+        <div class="step">
+          <span class="step__num">3</span>
+          <h3 class="step__title">Bayar</h3>
+          <p class="step__text">Pilih metode pembayaran, lalu pesanan diproses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section class="section" id="kontak">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Kontak</h2>
+        <p class="section__subtitle">Hubungi kami lewat kanal di bawah.</p>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="card card--simple">
+          <h3 class="card__title">WhatsApp</h3>
+          <p class="card__text">08xx-xxxx-xxxx</p>
+        </div>
+        <div class="card card--simple">
+          <h3 class="card__title">Email</h3>
+          <p class="card__text">email@contoh.com</p>
+        </div>
+        <div class="card card--simple">
+          <h3 class="card__title">Alamat</h3>
+          <p class="card__text">Alamat lengkap di sini</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__brand">NamaResto</span>
+      <span class="footer__copy">&copy; 2026 NamaResto. Semua hak dilindungi.</span>
+    </div>
+  </footer>
+
+  <!-- TOMBOL PESANAN MELAYANG -->
+  <button class="fab" type="button" id="fab-cart" data-cart-open aria-label="Buka pesanan">
+    <span class="fab__label">Pesanan</span>
+    <span class="fab__count" data-cart-count>0</span>
+  </button>
+
+  <!-- KERANJANG -->
+  <div class="cart" id="cart" hidden>
+    <div class="cart__overlay" data-cart-close></div>
+    <aside class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <header class="cart__head">
+        <h2 class="cart__title" id="cart-title">Pesanan</h2>
+        <button class="cart__close" type="button" aria-label="Tutup pesanan" data-cart-close>&times;</button>
+      </header>
+
+      <!-- TAHAP 1: PILIH ITEM -->
+      <div class="cart__stage" id="stage-cart">
+        <div class="cart__body" id="cart-items"></div>
+
+        <footer class="cart__foot">
+          <div class="cart__fields">
+            <label class="field">
+              <span class="field__label">Nomor Meja</span>
+              <select id="pilih-meja" class="field__input"></select>
+            </label>
+            <label class="field">
+              <span class="field__label">Metode Bayar</span>
+              <select id="pilih-bayar" class="field__input"></select>
+            </label>
+          </div>
+          <div class="cart__row">
+            <span>Total</span>
+            <strong id="cart-total">Rp 0</strong>
+          </div>
+          <button class="btn btn--primary btn--block" type="button" id="cart-checkout" disabled>
+            Kirim Pesanan
+          </button>
+          <p class="cart__note" id="cart-note">Mode tampilan (database belum tersambung).</p>
+        </footer>
+      </div>
+
+      <!-- TAHAP 2: PEMBAYARAN -->
+      <div class="cart__stage" id="stage-pay" hidden>
+        <div class="cart__body">
+          <div class="pay">
+            <p class="pay__label">Nomor Pesanan</p>
+            <p class="pay__order" id="pay-order">#-</p>
+            <p class="pay__label">Meja</p>
+            <p class="pay__value" id="pay-meja">-</p>
+            <p class="pay__label">Metode Bayar</p>
+            <p class="pay__value" id="pay-metode">-</p>
+            <p class="pay__label">Total Tagihan</p>
+            <p class="pay__total" id="pay-total">Rp 0</p>
+          </div>
+        </div>
+
+        <footer class="cart__foot">
+          <button class="btn btn--primary btn--block" type="button" id="pay-button">
+            Bayar Sekarang
+          </button>
+          <button class="btn btn--outline btn--block" type="button" id="pay-later">
+            Bayar Nanti
+          </button>
+          <p class="cart__note">Stok menu dipotong setelah pembayaran lunas.</p>
+        </footer>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
