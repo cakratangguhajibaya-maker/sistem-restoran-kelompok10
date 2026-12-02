@@ -13,7 +13,8 @@ web-makanan/
 │  ├─ 02_dml_insert.sql         # data seed (meja, menu, pesanan, pembayaran)
 │  ├─ 03_mission_objectives.sql # 7 query SELECT laporan
 │  ├─ 04_extension_stok.sql     # ekstensi web: stok_menu + trigger potong stok
-│  └─ 05_reset_data.sql         # reset transaksi & stok ke kondisi seed
+│  ├─ 05_reset_data.sql         # reset transaksi & stok ke kondisi seed
+│  └─ 06_normalisasi.sql        # bukti UNF -> 1NF -> 2NF -> 3NF -> BCNF
 ├─ images/                      # foto menu + logo
 ├─ index.html                   # sisi pelanggan
 ├─ style.css
@@ -48,6 +49,14 @@ Jalankan berurutan di database `sistem_restoran`:
 4. `03_mission_objectives.sql` (opsional, untuk cek query laporan)
 
 Reset transaksi + stok tanpa menghapus tabel: `05_reset_data.sql`.
+
+Bukti normalisasi (UNF → 1NF → 2NF → 3NF → BCNF): `06_normalisasi.sql`.
+Semua tabel demo dibuat di skema `normalisasi_demo`, jadi 8 tabel resmi di
+skema `public` tidak tersentuh. Jalankan:
+
+```
+psql -U postgres -d sistem_restoran -f db/06_normalisasi.sql
+```
 
 ## Menjalankan web
 
